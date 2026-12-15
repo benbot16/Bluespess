@@ -83,6 +83,7 @@
 "av" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -91,7 +92,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/mining)
 "ax" = (
@@ -308,7 +309,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/forehallway)
 "bf" = (
@@ -1093,7 +1094,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 9
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "eU" = (
@@ -1318,13 +1319,12 @@
 "ga" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/mining)
 "gb" = (
@@ -2042,7 +2042,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/forehallway)
 "jK" = (
@@ -2692,6 +2692,7 @@
 "mK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -2700,7 +2701,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/mining)
 "mL" = (
@@ -2792,11 +2793,12 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/forehallway)
 "nk" = (
@@ -3332,12 +3334,12 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = 28;
 	pixel_y = -6;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/forehallway)
 "px" = (
@@ -3756,9 +3758,8 @@
 /turf/simulated/floor/carpet/rubber,
 /area/ship/freebooter_salvager/crew_quarters)
 "rk" = (
-/turf/simulated/wall/shuttle/space_ship/mercenary{
-	can_open = 1
-	},
+/obj/effect/map_effect/marker/fake_wall,
+/turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/freebooter_salvager/toilets)
 "rl" = (
 /obj/effect/floor_decal/corner/dark_blue,
@@ -4662,7 +4663,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "vk" = (
@@ -4906,9 +4907,9 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 8;
-	dir = 4
+	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "ws" = (
@@ -5044,10 +5045,12 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -37;
 	pixel_y = -8
 	},
@@ -6220,7 +6223,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 27;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -6236,7 +6239,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "CK" = (
@@ -6292,7 +6295,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -6834,12 +6837,12 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 30;
 	pixel_x = -8;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "FO" = (
@@ -6893,7 +6896,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 27;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /turf/simulated/floor/plating,
@@ -6987,12 +6990,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 1;
-	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 40;
 	pixel_y = 2;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/decal/cleanable/dirt,
@@ -7038,12 +7039,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 1;
-	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 40;
 	pixel_y = 2;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /turf/simulated/floor/tiled/dark/full,
@@ -7117,11 +7116,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/forehallway)
 "GW" = (
@@ -7416,7 +7414,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /obj/structure/cable{
@@ -7714,6 +7712,7 @@
 /area/ship/freebooter_salvager/afthallway)
 "Jn" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -25;
 	pixel_y = 2
 	},
@@ -7721,7 +7720,7 @@
 	dir = 8
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/forehallway)
 "Jw" = (
@@ -8300,13 +8299,12 @@
 "Mf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/mining)
 "Mh" = (
@@ -8628,7 +8626,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/forehallway)
 "NF" = (
@@ -8718,7 +8716,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/port,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "Oi" = (
@@ -8812,9 +8810,9 @@
 /obj/item/clothing/head/sol/marine/grey,
 /obj/item/clothing/head/sol/marine,
 /obj/item/clothing/head/ushanka/dominia,
-/obj/item/clothing/head/softcap/tcfl,
-/obj/item/clothing/head/beret/legion/field,
-/obj/item/clothing/suit/storage/legion,
+/obj/item/clothing/head/beret/tcaf/foreign_legion/field,
+/obj/item/clothing/head/beret/tcaf/foreign_legion/field,
+/obj/item/clothing/suit/storage/tcaf/legion,
 /obj/item/clothing/suit/storage/toggle/leather_jacket/designer/black,
 /obj/item/clothing/head/softcap,
 /obj/item/clothing/head/turban,
@@ -8983,12 +8981,12 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -26;
 	pixel_y = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = -36;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/shuttle/freebooter_salvager,
@@ -10681,12 +10679,12 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 30;
 	pixel_x = 8;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "XC" = (
@@ -10913,9 +10911,9 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -8;
-	dir = 8
+	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/starboard,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/freebooter_salvager/mining)
 "YU" = (
@@ -10977,7 +10975,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock/freebooter_salvager/fore_upper_deck,
+/obj/effect/map_effect/marker/airlock/external/freebooter_salvager/fore_upper_deck,
 /turf/simulated/floor/plating,
 /area/ship/freebooter_salvager/forehallway)
 "Zi" = (

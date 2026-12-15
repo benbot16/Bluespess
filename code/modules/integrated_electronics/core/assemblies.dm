@@ -42,6 +42,8 @@
 	. = ..()
 	if (!printed)
 		battery = new /obj/item/cell/device(src)
+	else
+		battery = new /obj/item/cell/device/empty(src)
 	START_PROCESSING(SSelectronics, src)
 	access_card = new /obj/item/card/id(src)
 	if (!matter) //Matter amounts might be set during the cloning process.
@@ -85,6 +87,9 @@
 	return src
 
 /obj/item/electronic_assembly/implant/resolve_ui_host()
+	return implant
+
+/obj/item/electronic_assembly/implant/get_assembly_holder()
 	return implant
 
 /obj/item/electronic_assembly/proc/check_interactivity(mob/user)

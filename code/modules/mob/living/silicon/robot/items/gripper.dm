@@ -240,6 +240,10 @@
 	if(istype(target, /obj/item))
 		grip_item(target, user)
 		return
+	if(ismovableatom(target) && LAZYACCESS(params, CTRL_CLICK))
+		var/atom/movable/AM = target
+		AM.try_make_grab(user)
+		return
 	target.attack_ai(user)
 
 /obj/item/gripper/resolve_attackby(atom/A, mob/user, var/click_parameters)

@@ -10,11 +10,17 @@
 	var/tmp/waiting_for_roundstart
 
 /obj/structure/machinery/door/airlock/receive_signal(datum/signal/signal)
-	if (!arePowerSystemsOn()) return //no power
-
 	if(!signal || signal.encryption) return
 
 	if(id_tag != signal.data["tag"] || !signal.data["command"]) return
+
+	// Status requests need to work while the door is unpowered so that remote
+	// controllers can distinguish a power failure from a closed, locked door.
+	if(signal.data["command"] == "update")
+		send_status()
+		return
+
+	if (!arePowerSystemsOn()) return //no power
 
 	cur_command = signal.data["command"]
 	execute_current_command()
@@ -112,6 +118,7 @@
 
 		signal.data["door_status"] = density?("closed"):("open")
 		signal.data["lock_status"] = locked?("locked"):("unlocked")
+		signal.data["power"] = arePowerSystemsOn()
 
 		if (bumped)
 			signal.data["bumped_with_access"] = 1
@@ -162,6 +169,7 @@
 	return ..()
 
 /obj/structure/machinery/airlock_sensor/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))
@@ -218,6 +226,7 @@
 	command = "cycle_exterior"
 
 /obj/structure/machinery/access_button
+	allow_restricted_hand_interaction = TRUE
 	name = "access button"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_standby"
@@ -249,6 +258,7 @@
 	return ..()
 
 /obj/structure/machinery/access_button/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied"))

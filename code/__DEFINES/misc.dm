@@ -143,9 +143,6 @@
 #define CUSTOM_ITEM_SYNTH 'icons/mob/custom_synthetic.dmi'
 #endif
 
-#define WALL_CAN_OPEN 1
-#define WALL_OPENING 2
-
 #define MIN_DAMAGE_TO_HIT 15 //Minimum damage needed to dent walls and girders by hitting them with a weapon.
 
 #define DEFAULT_TABLE_MATERIAL "plastic"
@@ -420,10 +417,6 @@ example:
 #define MICROWAVE			1 << 7
 
 // Cooking misc.
-// can_insert return values
-#define CANNOT_INSERT		0
-#define CAN_INSERT			1
-#define INSERT_GRABBED		2
 // check_contents return values
 #define CONTAINER_EMPTY		0
 #define CONTAINER_SINGLE	1

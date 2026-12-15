@@ -70,6 +70,11 @@
 /obj/item/radio/headset/circuitry/proc/get_clone_host_type()
 	return type
 
+/obj/item/radio/headset/circuitry/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "Any <b>text-to-speech circuits</b> installed in this device can only be heard by the wearer."
+	. += "Right-click the headset to access the integrated circuit panel and view or modify the installed circuits."
+
 /obj/item/radio/headset/circuitry/feedback_hints(mob/user, distance, is_adjacent)
 	. = ..()
 
@@ -212,7 +217,7 @@
 /obj/item/radio/headset/circuitry/equipped(mob/user, slot)
 	. = ..()
 
-	if(slot == slot_l_ear || slot == slot_r_ear || slot == slot_l_ear_str || slot == slot_r_ear_str)
+	if(slot == slot_l_ear_str || slot == slot_r_ear_str)
 		refresh_radio_state()
 		refresh_headset_sprite()
 

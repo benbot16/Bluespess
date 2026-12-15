@@ -51,7 +51,7 @@
 /turf/simulated/floor/airless,
 /area/haneunim_mining)
 "da" = (
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
@@ -144,7 +144,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
@@ -202,13 +202,13 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /turf/simulated/floor/plating,
@@ -427,13 +427,14 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /turf/simulated/floor/plating,
@@ -463,7 +464,7 @@
 /area/haneunim_mining)
 "Ck" = (
 /obj/structure/machinery/door/airlock/external,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
@@ -500,13 +501,13 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /turf/simulated/floor/plating,
@@ -584,7 +585,7 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131
@@ -593,7 +594,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/haneunim_mining)
@@ -800,7 +800,7 @@
 /obj/structure/machinery/light/colored/dying{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_haneunim_mining";
 	name = "airlock_haneunim_mining";
 	frequency = 1131

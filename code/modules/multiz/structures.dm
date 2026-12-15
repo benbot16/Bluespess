@@ -70,6 +70,7 @@
 	attack_hand(user)
 
 /obj/structure/ladder/attack_hand(var/mob/M)
+	. = ..()
 	if(!M.may_climb_ladders(src))
 		return
 
@@ -77,17 +78,15 @@
 	if(!target_ladder)
 		return
 
-	var/obj/item/grab/G = M.l_hand
-	if (!istype(G))
-		G = M.r_hand
+	var/obj/item/grab/G
+	for(var/obj/item/grab/I as anything in M.get_active_grabs())
+		G = I
+		break
 
 	var/turf/T = get_turf(src)
 	if(M.loc != T && !M.Move(T))
 		to_chat(M, SPAN_NOTICE("You fail to reach \the [src]."))
 		return
-
-	if (istype(G))
-		G.affecting.forceMove(get_turf(src))
 
 	var/direction = target_ladder == target_up ? "up" : "down"
 
@@ -95,9 +94,10 @@
 	"You begin climbing [direction] \the [src]!",
 	"You hear the grunting and clanging of a metal ladder being used.")
 
-	target_ladder.audible_message(SPAN_NOTICE("You hear something coming [direction] \the [src]"))
+	target_ladder.audible_message(SPAN_NOTICE("You hear something coming [direction] \the [src]"), audible_message_flags = LOCAL_MESSAGE)
 
-	if(do_after(M, istype(G) ? (climb_time*2) : climb_time))
+	var/adjusted_climb_time = M.get_conditioning_action_delay(climb_time)
+	if(do_after(M, istype(G) ? (adjusted_climb_time * 2) : adjusted_climb_time))
 		climbLadder(M, target_ladder)
 
 /obj/structure/ladder/attack_ghost(var/mob/M)
@@ -110,7 +110,7 @@
 		to_chat(M, SPAN_NOTICE("\The [src] is incomplete and can't be climbed."))
 		return
 	if(target_down && target_up)
-		var/direction = alert(M,"Do you want to go up or down?", "Ladder", "Up", "Down", "Cancel")
+		var/direction = tgui_alert(M, "Do you want to go up or down?", "Ladder", list("Up", "Down", "Cancel"))
 
 		if(direction == "Cancel")
 			return
@@ -133,6 +133,11 @@
 	if(incapacitated())
 		to_chat(src, SPAN_WARNING("You are physically unable to climb \the [ladder]."))
 		return FALSE
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		var/atom/movable/grabbed = G.grabbed
+		if(!QDELETED(grabbed) && grabbed.get_effective_mass() > get_lift_capacity())
+			to_chat(src, SPAN_WARNING("[grabbed] is too heavy for you to lift up \the [ladder]!"))
+			return FALSE
 	return TRUE
 
 /mob/living/silicon/may_climb_ladders(ladder)
@@ -172,11 +177,6 @@
 				return FALSE
 	playsound(src, pick(climbsounds), climb_sound_vol, climb_sound_vary)
 	playsound(target_ladder, pick(climbsounds), climb_sound_vol, climb_sound_vary)
-	var/obj/item/grab/G = M.l_hand
-	if (!istype(G))
-		G = M.r_hand
-	if (istype(G))
-		G.affecting.forceMove(T)
 	return M.forceMove(T)
 
 /obj/structure/ladder/CanPass(obj/mover, turf/source, height, airflow)
@@ -285,16 +285,9 @@
 		return
 	if(target.Enter(AM) && AM.dir == dir)
 		AM.forceMove(target)
-		if(isliving(AM))
-			var/mob/living/living_mob = AM
-			if(living_mob.pulling)
-				living_mob.pulling.forceMove(target)
-			for(var/obj/item/grab/grab in living_mob)
-				if(grab.affecting)
-					grab.affecting.forceMove(target)
-			if(ishuman(living_mob))
-				playsound(src, 'sound/effects/stairs_step.ogg', 50)
-				playsound(target, 'sound/effects/stairs_step.ogg', 50)
+		if(ishuman(AM))
+			playsound(src, 'sound/effects/stairs_step.ogg', 50)
+			playsound(target, 'sound/effects/stairs_step.ogg', 50)
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)
@@ -452,6 +445,8 @@
 		return TRUE
 	if(!istype(mover) || mover.pass_flags & PASSRAILING)
 		return TRUE
+	if(mover.throwing)
+		return TRUE
 	if(get_dir(mover, target) == REVERSE_DIR(dir))
 		return FALSE
 	if(height && (mover.dir == dir))
@@ -477,7 +472,7 @@
 			LAZYADD(climbers, user)
 			user.visible_message(SPAN_NOTICE("[user] starts climbing [climb_text] \the [src]..."), SPAN_NOTICE("You start climbing [climb_text] \the [src]..."))
 
-			if(!do_after(user, 1 SECOND) || !can_climb(user, TRUE))
+			if(!do_after(user, user.get_conditioning_action_delay(1 SECOND)) || !can_climb(user, TRUE))
 				LAZYREMOVE(climbers, user) // Prevents early-cancellation not clearing the climber off the list
 				return
 
@@ -497,9 +492,9 @@
 	if(get_dir(src, bumped_atom) == REVERSE_DIR(dir))
 		var/atom/movable/bumped_movable = bumped_atom
 		if(ismob(bumped_movable))
-			visible_message(SPAN_NOTICE("[bumped_movable] hops down the platform."))
+			visible_message(SPAN_NOTICE("[bumped_movable] hops down the platform."), visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_NOTICE("[bumped_movable] goes over the platform."))
+			visible_message(SPAN_NOTICE("[bumped_movable] goes over the platform."), visible_message_flags = LOCAL_MESSAGE)
 		bumped_movable.forceMove(src.loc)
 
 /obj/structure/platform/ledge
@@ -512,6 +507,9 @@
 /obj/structure/platform/rock
 	icon_state = "colorable_rock_platform"
 	color = COLOR_GRAY40
+
+/obj/structure/platform/rock/icy
+	color = "#97A7AA"
 
 // ---------- Non-colourable platforms
 
@@ -593,6 +591,9 @@
 /obj/structure/platform_deco/rock
 	icon_state = "colorable_rock_platform_deco"
 	color = COLOR_GRAY40
+
+/obj/structure/platform_deco/rock/icy
+	color = "#97A7AA"
 
 // ---------- Non-colourable platform decos
 

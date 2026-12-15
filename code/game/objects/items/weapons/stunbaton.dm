@@ -136,7 +136,7 @@
 		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target_mob]!"))
 		return 0
 
-	target_zone = check_zone(target_zone)
+	target_zone = check_zone(target_zone, target_mob)
 	if(user.a_intent == I_HURT)
 		if (!..())	//item/attack() does it's own messaging and logs
 			return 0	// item/attack() will return 1 if they hit, 0 if they missed.
@@ -200,7 +200,7 @@
 				target_mob.visible_message(SPAN_DANGER("[target_mob] has been prodded with \the [src] by [user]!"))
 
 	//stun effects
-	target_mob.stun_effect_act(stun, agony, target_zone, src)
+	target_mob.stun_effect_act(stun, agony, DAMAGE_PAIN, target_zone, src)
 
 	playsound(loc, 'sound/weapons/Egloves.ogg', 50, 1, -1)
 

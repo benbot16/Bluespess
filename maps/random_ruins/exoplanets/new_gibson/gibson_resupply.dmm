@@ -24,7 +24,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -33,13 +33,13 @@
 /area/gibson_resupply)
 "iC" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -96,13 +96,13 @@
 /area/gibson_resupply)
 "rP" = (
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -28
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -149,11 +149,10 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 5
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -247,10 +246,11 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -5
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -266,7 +266,7 @@
 /area/gibson_resupply)
 "PV" = (
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/aux,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -285,7 +285,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null
@@ -313,7 +313,7 @@
 /area/gibson_resupply)
 "UP" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/aux,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "gibson_resupply";
 	name = "gibson_resupply";
 	req_one_access = null

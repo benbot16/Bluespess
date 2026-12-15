@@ -120,7 +120,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -594,10 +594,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_1";
 	name = "airlock_abandoned_propellant_depot_1"
 	},
@@ -635,7 +635,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1109,7 +1109,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/west,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -1506,10 +1506,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -1948,7 +1948,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1974,7 +1973,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -1988,10 +1987,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
@@ -2070,7 +2069,7 @@
 /area/abandoned_propellant_depot/atmos_propellant)
 "gq" = (
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},
@@ -2396,6 +2395,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/south_west,
@@ -2453,7 +2453,7 @@
 	icon_state = "2-8"
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -3361,7 +3361,7 @@
 /area/abandoned_propellant_depot/maint_storage)
 "kF" = (
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_6";
 	name = "airlock_abandoned_propellant_depot_6"
 	},
@@ -3771,10 +3771,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -3969,6 +3968,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/south_mid,
@@ -4057,7 +4057,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_abandoned_propellant_depot_dock_south_mid";
@@ -4100,7 +4100,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/east_south,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4313,7 +4313,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -4430,7 +4430,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/north_west,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4986,7 +4985,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -5453,11 +5451,11 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_2";
 	name = "airlock_abandoned_propellant_depot_2"
 	},
@@ -5487,7 +5485,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -5504,6 +5502,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/south_east,
@@ -5536,7 +5535,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
@@ -6070,10 +6069,11 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},
@@ -6096,6 +6096,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -6237,7 +6238,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6387,6 +6388,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 32
 	},
@@ -6511,10 +6513,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_6";
 	name = "airlock_abandoned_propellant_depot_6"
 	},
@@ -6789,10 +6791,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = -19;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_2";
 	name = "airlock_abandoned_propellant_depot_2"
 	},
@@ -7305,7 +7306,6 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = -6
 	},
@@ -7373,7 +7373,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/east_north,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -7497,11 +7497,11 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -7857,7 +7857,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = -20;
-	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/abandoned_propellant_depot/docks_north_west)
@@ -7892,12 +7891,12 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -8037,10 +8036,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_2";
 	name = "airlock_abandoned_propellant_depot_2"
 	},
@@ -8383,11 +8381,11 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_6";
 	name = "airlock_abandoned_propellant_depot_6"
 	},
@@ -8413,10 +8411,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},
@@ -8558,6 +8556,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -8868,6 +8867,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -9315,7 +9315,6 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -20;
 	pixel_x = 6
 	},
@@ -9341,7 +9340,7 @@
 	landmark_tag = "nav_abandoned_propellant_depot_dock_south_east"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -9354,7 +9353,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -9607,11 +9606,11 @@
 "FE" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_1";
 	name = "airlock_abandoned_propellant_depot_1"
 	},
@@ -9644,7 +9643,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/shuttle_landmark/abandoned_propellant_depot/dock/north_east,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -10069,6 +10067,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -10199,10 +10198,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_6";
 	name = "airlock_abandoned_propellant_depot_6"
 	},
@@ -11016,10 +11015,11 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
@@ -11055,7 +11055,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
@@ -11093,10 +11093,11 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -11244,10 +11245,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_6";
 	name = "airlock_abandoned_propellant_depot_6"
 	},
@@ -11323,7 +11324,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -11444,6 +11445,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -11642,10 +11644,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_1";
 	name = "airlock_abandoned_propellant_depot_1"
 	},
@@ -11715,7 +11717,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -11806,7 +11808,7 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_1";
 	name = "airlock_abandoned_propellant_depot_1"
 	},
@@ -11830,10 +11832,10 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_2";
 	name = "airlock_abandoned_propellant_depot_2"
 	},
@@ -11977,7 +11979,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
@@ -12923,10 +12925,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_4";
 	name = "airlock_abandoned_propellant_depot_4"
 	},
@@ -13346,7 +13348,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -13616,7 +13618,7 @@
 	},
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_y = -6;
 	pixel_x = 20
 	},
@@ -13918,7 +13920,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -14198,7 +14200,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -14456,7 +14458,7 @@
 /obj/random/dirt_75,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -15011,7 +15013,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},
@@ -15064,7 +15066,7 @@
 "Xw" = (
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_y = 6;
 	pixel_x = -20
 	},
@@ -15317,7 +15319,7 @@
 	dir = 8
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_5";
 	name = "airlock_abandoned_propellant_depot_5"
 	},
@@ -15524,7 +15526,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -15543,7 +15545,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = -20;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -15571,7 +15572,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/docking{
@@ -15657,10 +15658,9 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},
@@ -15838,10 +15838,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_1";
 	name = "airlock_abandoned_propellant_depot_1"
 	},
@@ -15870,11 +15870,11 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/random/dirt_75,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_y = -6;
 	pixel_x = -20
 	},
-/obj/effect/map_effect/marker/airlock{
+/obj/effect/map_effect/marker/airlock/external{
 	master_tag = "airlock_abandoned_propellant_depot_3";
 	name = "airlock_abandoned_propellant_depot_3"
 	},

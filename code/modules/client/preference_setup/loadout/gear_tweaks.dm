@@ -11,7 +11,7 @@
  * Queries the user for additional information about the tweak.
  * For example: A color tweak might display a color selection menu to the user
  */
-/datum/gear_tweak/proc/get_metadata(var/user, var/metadata, var/title, var/gear_path)
+/datum/gear_tweak/proc/get_metadata(var/user, var/metadata, var/title, var/gear_path, var/list/all_metadata)
 	return
 
 /**
@@ -58,7 +58,7 @@ Color adjustment
 	..()
 
 /datum/gear_tweak/color/get_contents(var/metadata)
-	return "Color: <span style=\"color:[metadata];font-size:150%\">&#9679;</span>"
+	return "Color: [metadata]"
 
 /datum/gear_tweak/color/get_default()
 	return valid_colors ? valid_colors[1] : COLOR_GRAY
@@ -104,7 +104,7 @@ Alpha adjustment
 GLOBAL_DATUM_INIT(gear_tweak_accent_color, /datum/gear_tweak/color/accent, new())
 
 /datum/gear_tweak/color/accent/get_contents(var/metadata)
-	return "Accent Color: <span style=\"color:[metadata];font-size:150%\">&#9679;</span>"
+	return "Accent Color: [metadata]"
 
 /datum/gear_tweak/color/accent/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
 	if(valid_colors && !(metadata in valid_colors))
@@ -153,7 +153,7 @@ Path adjustment
 	return pick(valid_paths)
 
 /datum/gear_tweak/path/get_metadata(var/user, var/metadata)
-	return tgui_input_list(user, "Choose a type.", "Character Preference", valid_paths, metadata)
+	return tgui_gear_selection(user, valid_paths, metadata)
 
 /datum/gear_tweak/path/tweak_gear_data(var/metadata, var/datum/gear_data/gear_data)
 	if(metadata in valid_paths)
@@ -286,7 +286,7 @@ GLOBAL_DATUM_INIT(gear_tweak_free_name, /datum/gear_tweak/custom_name, new())
 	if(valid_custom_names)
 		custom_name_input = tgui_input_list(user, "Choose an item name.", "Character Preference", valid_custom_names, metadata)
 	else
-		custom_name_input = strip_html(tgui_input_text(user, "Choose an item name.", "Character Preference", metadata, MAX_LNAME_LEN))
+		custom_name_input = strip_html(tgui_input_text(user, "Choose an item name.", "Character Preference", html_decode(metadata), MAX_LNAME_LEN, encode = FALSE))
 
 	return custom_name_input
 
@@ -325,7 +325,7 @@ GLOBAL_DATUM_INIT(gear_tweak_free_desc, /datum/gear_tweak/custom_desc, new())
 	if(valid_custom_desc)
 		input_description = tgui_input_list(user, "Choose an item description.", "Character Preference", valid_custom_desc, metadata)
 	else
-		input_description = html_encode(STRIP_HTML_FULL(tgui_input_text(user, "Choose an item description.", "Character Preference", metadata, encode = FALSE, multiline = TRUE), MAX_MESSAGE_LEN))
+		input_description = html_encode(STRIP_HTML_FULL(tgui_input_text(user, "Choose an item description.", "Character Preference", html_decode(metadata), encode = FALSE, multiline = TRUE), MAX_MESSAGE_LEN))
 
 	return input_description
 
@@ -352,8 +352,19 @@ Paper Data
 /datum/gear_tweak/paper_data/get_default()
 	return ""
 
-/datum/gear_tweak/paper_data/get_metadata(var/user, var/metadata)
-	return strip_html(tgui_input_text(user, "Choose a pre-written message on the item.", "Pre-written Message", metadata, MAX_PAPER_MESSAGE_LEN))
+/datum/gear_tweak/paper_data/proc/get_preview_background_color(var/gear_path, var/list/all_metadata)
+	var/background_color
+	if(all_metadata)
+		background_color = all_metadata["[GLOB.gear_tweak_free_color_choice]"]
+	if(!background_color && ispath(gear_path, /obj/item/paper))
+		var/obj/item/paper/paper_path = gear_path
+		background_color = initial(paper_path.color)
+	return background_color || COLOR_WHITE
+
+/datum/gear_tweak/paper_data/get_metadata(var/user, var/metadata, var/title, var/gear_path, var/list/all_metadata)
+	var/list/preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, MAX_PAPER_MESSAGE_LEN)
+	preview_context["background_color"] = get_preview_background_color(gear_path, all_metadata)
+	return sanitize(tgui_input_text(user, "Choose a pre-written message on the item.", "Pre-written Message", metadata, MAX_PAPER_MESSAGE_LEN, multiline = TRUE, encode = FALSE, preview_context = preview_context), MAX_PAPER_MESSAGE_LEN, encode = FALSE, extra = FALSE)
 
 /datum/gear_tweak/paper_data/tweak_item(var/obj/item/paper/P, var/metadata, var/mob/living/carbon/human/H)
 	if(!metadata || !istype(P))

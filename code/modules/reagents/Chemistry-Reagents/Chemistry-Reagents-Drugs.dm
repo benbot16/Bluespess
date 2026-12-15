@@ -445,11 +445,8 @@
 		robo = TRUE
 		if(prob(80)) // 20% chance of making robot limbs malfuction
 			continue
-		switch(E.body_part)
-			if(HAND_LEFT, ARM_LEFT)
-				H.drop_l_hand()
-			if(HAND_RIGHT, ARM_RIGHT)
-				H.drop_r_hand()
+		if(E.limb_name in H.held_item_slots)
+			H.drop_from_hand(E.limb_name)
 	if(robo)
 		H.add_chemical_effect(CE_PAINKILLER, 30)
 		if(prob(3))
@@ -849,8 +846,8 @@
 	. = ..()
 
 /singleton/reagent/drugs/psiblock
-	name = "PsiProtect"
-	description = "A drug that provides temporary protection against psionic effects. It is marketed towards explorers intending to enter or travel near to the Lemurian Sea."
+	name = "Ranixidone"
+	description = "A drug that provides temporary protection against psionic effects. It is marketed towards Lemurian Sea explorers and those with psionic disorders."
 	color = "#b0b0b0"
 	taste_description = "inexplicably the color grey itself, then all other tastes fade into nothingness"
 	initial_effect_message_list = null
@@ -864,9 +861,6 @@
 
 /singleton/reagent/drugs/psiblock/yomi_genetics
 	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics
-
-/singleton/reagent/drugs/psiblock/yomi_genetics/cheap
-	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics/cheap
 
 /singleton/reagent/drugs/psiblock/yomi_genetics/expensive
 	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics/expensive

@@ -25,6 +25,10 @@
 #define ui_back "CENTER-2:14,SOUTH:5"
 #define ui_rhand "CENTER-1:16,SOUTH:5"
 #define ui_lhand "CENTER:16,SOUTH:5"
+// Extra grips start above the main hands and rise to clear gun controls or open storage.
+#define ui_rhand_upper "CENTER-1:16,SOUTH+1:14"
+#define ui_lhand_upper "CENTER:16,SOUTH+1:14"
+#define ui_tail "CENTER,SOUTH+1:14"
 #define ui_equip "CENTER-1:16,SOUTH+1:5"
 #define ui_swaphand1 "CENTER-1:16,SOUTH+1:5"
 #define ui_swaphand2 "CENTER:16,SOUTH+1:5"
@@ -55,8 +59,6 @@
 #define ui_morph_resist "EAST-2:26,SOUTH:5"
 #define ui_acti "EAST-2:26,SOUTH:5"
 #define ui_movi "EAST-3:24,SOUTH:5"
-#define ui_burstfire "EAST-4:20,SOUTH:14"
-#define ui_uniqueaction "EAST-4:20,SOUTH:5"
 #define ui_zonesel "EAST-1:28,SOUTH:5"
 #define ui_acti_alt "EAST-1:28,SOUTH:5" //alternative intent switcher for when the interface is hidden (F12)
 

@@ -7,7 +7,7 @@
 	species_height = HEIGHT_CLASS_SHORT
 	height_min = 120
 	height_max = 250
-	age_min = 1
+	age_min = 0 //to allow for "fresh off the line" IPCs.
 	age_max = 60
 	economic_modifier = 6
 	default_genders = list(NEUTER)
@@ -48,7 +48,6 @@
 	burn_mod = 1.2
 
 	grab_mod = 1.1 // Smooth, no real edges to grab onto
-	resist_mod = 2 // Robotic strength
 
 	show_ssd = "flashing a 'system offline' glyph on their monitor"
 
@@ -183,7 +182,10 @@
 	var/obj/item/organ/internal/machine/cooling_unit/cooling = human.internal_organs_by_name[BP_COOLING_UNIT]
 	if(!cooling || (cooling?.status & ORGAN_DEAD))
 		base_heat_gain *= 4 //uh oh
-	human.bodytemperature += base_heat_gain
+	// Internal heat generation should remain dangerous without increasing forever. External
+	// sources such as fire and hot atmospheres can still raise body temperature above this.
+	if(human.bodytemperature < heat_level_2)
+		human.bodytemperature = min(human.bodytemperature + base_heat_gain, heat_level_2)
 
 /datum/species/machine/handle_stance_damage(mob/living/carbon/human/H, damage_only)
 	var/stance_damage = 0
@@ -301,6 +303,9 @@
 		new_machine.internal_organs_by_name -= BP_IPCTAG
 		new_machine.internal_organs -= tag
 		qdel(tag)
+	if(player.prefs.machine_custom_model) // In check_tag() because why bother making a new proc for ONE assignment
+		var/obj/item/organ/internal/machine/posibrain/ipcbrain = new_machine.internal_organs_by_name[BP_BRAIN]
+		ipcbrain.custom_model = player.prefs.machine_custom_model
 
 /datum/species/machine/proc/update_tag(var/mob/living/carbon/human/target, var/client/player)
 	if (!target || !player)
