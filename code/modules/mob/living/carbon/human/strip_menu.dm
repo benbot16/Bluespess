@@ -11,9 +11,9 @@
 		return FALSE
 	if(isrobot(user))
 		var/mob/living/silicon/robot/robit = user
-		for(var/ob/item/hand in get_held_items())
+		for(var/obj/item/hand in get_held_items())
 			var/hand = FALSE
-			if(istype(i, /obj/item/gripper))
+			if(istype(hand, /obj/item/gripper))
 				hand = TRUE
 				break
 			return hand
